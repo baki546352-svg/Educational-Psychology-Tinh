@@ -690,7 +690,7 @@ async function phonk(at){
   phkRunning=true;busy=true;try{trollArmed=false}catch(e){}
   const secs0=secs,stage=$('.phk-stage'),fl=$('.phk-flash'),pg=$('.phk-prog');
   // cấu hình theo video
-  phkCv.width=phkTm.width=cfg.w;phkCv.height=phkTm.height=cfg.h;
+  {const k=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?Math.min(1,640/Math.max(cfg.w,cfg.h)):1;phkCv.width=phkTm.width=Math.round(cfg.w*k);phkCv.height=phkTm.height=Math.round(cfg.h*k)}
   stage.style.setProperty('--ar',cfg.ar);stage.style.setProperty('--arn',cfg.arn);
   const tt=$('#phkt');tt.textContent=cfg.title;tt.dataset.t=cfg.title;
   const mq=$('#phkm');mq.innerHTML=(cfg.mq+' &nbsp;').repeat(2);
